@@ -210,12 +210,16 @@ func issueToResponse(i *domain.EquipmentIssue) issueResponse {
 	for _, t := range i.RequestedTypes {
 		types = append(types, t.String())
 	}
+	items := i.ItemIDs
+	if items == nil {
+		items = []string{}
+	}
 	return issueResponse{
 		ID:             i.ID,
 		TaskID:         i.TaskID,
 		RangerID:       i.RangerID,
 		RequestedTypes: types,
-		ItemIDs:        i.ItemIDs,
+		ItemIDs:        items,
 		Status:         i.Status.String(),
 		SubmittedAt:    i.SubmittedAt.Format(time.RFC3339),
 		IdempotencyKey: i.IdempotencyKey,
